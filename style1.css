@@ -1,0 +1,525 @@
+
+/* ========== BASIC RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: linear-gradient(120deg, #0a192f, #1e2a47);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ========== HEADER ========== */
+header {
+  width: 100%;
+  padding: 20px 0;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+
+header h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2em;
+  color: #64ffda;
+  animation: slideDown 1.5s ease-out;
+}
+
+nav a {
+  color: #fff;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #64ffda;
+  left: 0;
+  bottom: -5px;
+  transition: 0.4s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, #0a192f, #112240);
+}
+
+.hero h2 {
+  font-size: 3em;
+  font-family: 'Poppins', sans-serif;
+  animation: textPop 2s ease-in-out infinite alternate;
+}
+
+.hero p {
+  margin-top: 10px;
+  font-size: 1.2em;
+  animation: slideUp 2s ease-out;
+}
+
+.hero img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin-top: 25px;
+  border: 3px solid #64ffda;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ========== ABOUT ========== */
+.about {
+  padding: 80px 10%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  align-items: center;
+}
+
+.about-text {
+  animation: slideLeft 2s ease;
+}
+
+.about-text h3 {
+  color: #64ffda;
+  font-size: 1.8em;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  line-height: 1.8;
+}
+
+.about img {
+  width: 100%;
+  border-radius: 15px;
+  animation: imageZoom 3s ease-in-out infinite alternate;
+}
+
+/* ========== PROJECTS ========== */
+.projects {
+  padding: 80px 10%;
+  text-align: center;
+}
+
+.projects h3 {
+  color: #64ffda;
+  font-size: 2em;
+  margin-bottom: 40px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.project-card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  padding: 20px;
+  transition: transform 0.5s, box-shadow 0.5s;
+  animation: slideUp 2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 20px #64ffda;
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  animation: fade 6s infinite alternate;
+}
+
+.project-card h4 {
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.project-card p {
+  font-size: 0.95em;
+}
+
+/* ========== CONTACT ========== */
+.contact {
+  padding: 80px 10%;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+}
+
+.contact h3 {
+  color: #64ffda;
+  font-size: 2em;
+  margin-bottom: 30px;
+}
+
+form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 1em;
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid #64ffda;
+}
+
+button {
+  padding: 12px;
+  background: #64ffda;
+  border: none;
+  border-radius: 8px;
+  color: #0a192f;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #fff;
+  transform: scale(1.05);
+}
+
+/* ========== FOOTER ========== */
+footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 0.9em;
+  background: #0a192f;
+  color: #bbb;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes textPop {
+  0% { color: #64ffda; transform: scale(1); }
+  100% { color: #fff; transform: scale(1.05); text-shadow: 0 0 20px #64ffda; }
+}
+
+@keyframes imageZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+@keyframes fade {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+.skills {
+  background: #112240;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+/* Skills Section */
+.skills {
+  padding: 100px 50px;
+  text-align: center;
+  background: linear-gradient(135deg, #0a192f, #1a2948);
+  color: white;
+  overflow: hidden;
+}
+
+.skills h2 {
+  font-size: 2.8rem;
+  margin-bottom: 50px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  animation: titleSlide 1.5s ease-in-out forwards;
+}
+
+/* Grid layout for skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+/* Skill Card Style */
+.skill-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 25px 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(100, 255, 218, 0.2);
+  transition: all 0.4s ease;
+  font-weight: bold;
+  font-size: 1.2rem;
+  border: 1px solid rgba(100, 255, 218, 0.3);
+  color: #64ffda;
+  opacity: 0;
+  transform: translateY(50px);
+  animation: slideUp 1s forwards;
+}
+
+/* Delay animation for each card */
+.skill-card:nth-child(1) { animation-delay: 0.2s; }
+.skill-card:nth-child(2) { animation-delay: 0.4s; }
+.skill-card:nth-child(3) { animation-delay: 0.6s; }
+.skill-card:nth-child(4) { animation-delay: 0.8s; }
+.skill-card:nth-child(5) { animation-delay: 1s; }
+.skill-card:nth-child(6) { animation-delay: 1.2s; }
+.skill-card:nth-child(7) { animation-delay: 1.4s; }
+.skill-card:nth-child(8) { animation-delay: 1.6s; }
+
+/* Hover Effects */
+.skill-card:hover {
+  background: rgba(100, 255, 218, 0.1);
+  transform: scale(1.1) rotate(3deg);
+  box-shadow: 0 0 25px rgba(100, 255, 218, 0.6);
+}
+
+/* ✨ Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes titleSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Floating glowing loop effect */
+.skill-card {
+  animation: slideUp 1s forwards, floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 0 20px rgba(100, 255, 218, 0.3);
+  }
+  50% {
+    transform: translateY(-10px);
+    box-shadow: 0 0 35px rgba(100, 255, 218, 0.6);
+  }
+}
+.skills {
+  background: #112240;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.skills h2 {
+  color: #64FFDA;
+  margin-bottom: 2rem;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-card {
+  background: #0A192F;
+  border: 1px solid #64FFDA;
+  border-radius: 12px;
+  padding: 1rem;
+  font-weight: 600;
+  color: #CCD6F6;
+  transition: all 0.3s;
+}
+
+.skill-card:hover {
+  background: #64FFDA;
+  color: #0A192F;
+  transform: translateY(-5px);
+}
+
+/* ======================================================
+   📱 MOBILE DEVICES (0px – 768px)
+   - Stack layouts vertically
+   - Resize fonts
+   - Shrink images
+====================================================== */
+@media (max-width: 768px) {
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  nav a {
+    margin: 0 8px;
+    font-size: 0.9rem;
+  }
+
+  .hero h2 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .hero img {
+    width: 130px;
+    height: 130px;
+  }
+
+  /* About Section */
+  .about {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .about img {
+    max-width: 80%;
+    margin: 0 auto;
+  }
+
+  /* Skills Grid */
+  .skills-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .skill-card {
+    font-size: 1rem;
+    padding: 15px;
+  }
+
+  /* Projects Grid */
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Contact Form */
+  form {
+    width: 90%;
+  }
+}
+
+/* ======================================================
+   📱 TABLETS (769px – 1024px)
+   - Two-column layout
+   - Medium image sizes
+   - Medium font sizes
+====================================================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  nav a {
+    font-size: 1rem;
+    margin: 0 10px;
+  }
+
+  .hero h2 {
+    font-size: 2.5rem;
+  }
+
+  .hero img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .about {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skill-card {
+    font-size: 1.1rem;
+  }
+}
+
+/* ======================================================
+   💻 DESKTOP (Above 1024px)
+   - Full layout
+   - Larger fonts
+   - Maintain spacing
+====================================================== */
+@media (min-width: 1025px) {
+
+  header h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero h2 {
+    font-size: 3rem;
+  }
+
+  .about {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
